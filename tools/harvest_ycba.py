@@ -48,8 +48,10 @@ def search(*facets):
 
 
 def facet_values(page, facet):
-    return [urllib.parse.unquote_plus(html.unescape(v))
-            for v in dict.fromkeys(re.findall(r'f\[' + facet + r'\]\[\]=([^"&]+)', page))]
+    # facet links (f[facet][]=value) on the older site; checkboxes (value="…" name="f[facet][]") since late 2026
+    links = [urllib.parse.unquote_plus(html.unescape(v)) for v in re.findall(r'f\[' + facet + r'\]\[\]=([^"&]+)', page)]
+    boxes = [html.unescape(v) for v in re.findall(r'value="([^"]*)" name="f\[' + facet + r'\]\[\]"', page)]
+    return list(dict.fromkeys(links + boxes))
 
 
 def main():
