@@ -80,7 +80,7 @@ ROOMS = {
         ('Dré Pavilion', 'space', 'Dré Pavilion', rect(335, 410, 365, 451), None),
         ('Building 4 · Floor 1', 'gallery', 'Building 4 · Spatial Poems · Michael E. Smith',
          [[374, 401], [420, 401], [416, 517], [386, 517], [386, 490], [374, 490]], 'Building 4'),
-        ('R&D Store', 'space', 'The Research & Development Store · 50 Years of PUNK',
+        ('R&D Store', 'space', 'The Research & Development Store',
          [[374, 490], [386, 490], [386, 517], [416, 517], [416, 531], [374, 531]], None),
         ('Building 10 · Lobby', 'corridor', 'Building 10 · Lobby · tickets, gift shop, Lickety Split café',
          [[272, 461], [374, 460], [374, 493], [262, 493]], None),
@@ -253,7 +253,9 @@ SITE_PLACED = {'puryear': 'At the southern edge of the campus, toward Main Stree
                'swartz': 'In the covered walkway between the lobby and the Sol LeWitt building.',
                'lexier': 'The coins are hidden all over the museum; the lobby is a good place to start.',
                'manning': 'The texts are beside mill windows all over the museum.',
-               'lum': 'In the bike tunnel under Building 6.'}
+               'lum': 'In the bike tunnel under Building 6.',
+               'dazzle': ('The museum’s page puts this show in Building 6 but does not name the floor; the second '
+                          'floor is our guess.')}
 
 
 def lewitt_room(year):
@@ -321,7 +323,7 @@ def build_works(floors):
     assert len({a['id'] for a in out}) == len(out)
     return {'source': 'MASS MoCA website (massmoca.org exhibition and wall drawing pages) and the museum’s October 2026 '
                       'map; pictures from massmoca.org',
-            'checked': '2026-11-04', 'count': len(out), 'complete': True, 'artworks': out}
+            'checked': '2027-01-01', 'count': len(out), 'complete': True, 'artworks': out}
 
 
 def main():
