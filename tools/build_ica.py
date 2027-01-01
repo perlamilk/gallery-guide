@@ -15,11 +15,9 @@ approximate, and the map says so. Elevators and stairs sit at the same place on 
 the directions link floors.
 
 The works: the exhibition pages say which gallery each show is in (90 YEARS in the Bridgitt and Bruce Evans
-and Karen and Brian Conway Galleries, To My Best Friend in the Kim and Jim Pallotta Gallery, ...), and
+and Karen and Brian Conway Galleries, Leilah Babirye in the Fotene Demoulas Gallery, ...), and
 90 YEARS - Beyond the Galleries names a work on each floor. Works pictured on those pages go in that
-gallery. To My Best Friend draws on the 50+ works Fotene Demoulas and Tom Coté helped bring into the
-collection, so collection works with that credit go in the Pallotta Gallery, with a note. The rest of the
-collection is listed on the museum page as not on view.
+gallery. The rest of the collection is listed on the museum page as not on view.
 """
 import html
 import json
@@ -158,11 +156,10 @@ def build_floors():
 # ---- works ----------------------------------------------------------------------------------------------------
 
 # exhibition page -> room (the page names the gallery)
-EXHIBITIONS = {'to-my-best-friend': 'Pallotta Gallery', '90-years': 'Evans and Conway Galleries',
+EXHIBITIONS = {'90-years': 'Evans and Conway Galleries',
                'leilah-babirye': 'Demoulas Gallery', 'cynthia-daignault': 'Buttenwieser Gallery',
                'caroline-monnet-man-made-land': 'Art Wall', 'my-ica-story': 'Mediatheque'}
-SHOW = {'to-my-best-friend': 'To My Best Friend (Jan 23 – Dec 31, 2026)',
-        '90-years': '90 YEARS (Oct 15, 2026 – Mar 7, 2027)',
+SHOW = {'90-years': '90 YEARS (Oct 15, 2026 – Mar 7, 2027)',
         'leilah-babirye': 'Leilah Babirye: Embaga ya Naki ne Naki (Aug 27, 2026 – Jan 18, 2027)',
         'cynthia-daignault': 'Cynthia Daignault: Valley (Aug 27, 2026 – Jan 18, 2027)',
         'caroline-monnet-man-made-land': 'Caroline Monnet: Man-made Land (Sep 25, 2025 – Mar 21, 2027)',
@@ -318,10 +315,8 @@ def build_works(floors):
         floor, gname = rooms[room]
         for c in find(artist, words):
             add(from_collection(c, room, floor, gname, NOTE_TEXT.format(show=SHOW[slug]), SHOW[slug]))
-    floor, gname = rooms['Pallotta Gallery']
-    for c in coll:
-        if re.search(r'Fotene Demoulas', c['credit'] or '') and re.search(r'Cot[ée]', c['credit'] or ''):
-            add(from_collection(c, 'Pallotta Gallery', floor, gname, NOTE_DONOR, SHOW['to-my-best-friend']))
+    # To My Best Friend (Demoulas/Coté gifts, Pallotta Gallery) ended Dec 31, 2026; the gallery is empty
+    # until The Lives of Things opens Jan 29, 2027.
 
     order = {r['id']: i for f in floors['floors'] for i, r in enumerate(f['rooms'])}
     forder = {f['id']: f['order'] for f in floors['floors']}
